@@ -1,6 +1,6 @@
 # Sistema de gestión de tickets
 
-### Proyecto grupal hecho por Richard Pons, Viktor Ruiz y Maricruz Rodriguez
+### Proyecto Final para Programación II, hecho por Richard Pons, Viktor Ruiz y Maricruz Rodriguez
 
 Aplicación de consola desarrollada en Python bajo el modelo de Programación Orientada a Objetos (POO) para registrar, consultar, actualizar y gestionar solicitudes de soporte técnico con persistencia de datos en archivos CSV.
 
