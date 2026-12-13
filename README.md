@@ -20,7 +20,7 @@ El código está dividido en tres módulos principales:
 
 ## Ejecución
 
-1. Clona este repositorio o descarga los archivos en una misma carpeta:
+1. Clona este repositorio:
    ```bash
    git clone https://github.com/rxch0k/proyecto-final
    cd proyecto-final
