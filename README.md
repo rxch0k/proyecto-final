@@ -8,8 +8,8 @@ Aplicación de consola desarrollada en Python bajo el modelo de Programación Or
 
 El código está dividido en tres módulos principales:
 
-* `ticket.py`: Define la clase `Ticket`, encargada de modelar cada solicitud con sus atributos (ID, título, descripción, prioridad, estado y fecha) y sus métodos de representación y actualización.
-* `gestor_tickets.py`: Define la clase `GestorTickets`, que administra la colección de tickets en memoria, ejecuta las operaciones de búsqueda, filtrado o actualización y gestiona la lectura y escritura del archivo CSV.
+* `ticket.py`: Define la clase `Ticket`, encargada de modelar cada solicitud con sus atributos (ID, nombre de solicitud, asunto, prioridad y estado) y su método para mostrar los detalles en consola.
+* `gestor_tickets.py`: Define la clase `GestorTickets`, que administra la colección de tickets en memoria, ejecuta las operaciones de registro, búsqueda, actualización y eliminación, y gestiona la lectura y escritura del archivo CSV.
 * `main.py`: Punto de entrada del programa. Controla el menú interactivo en consola, valida las entradas del usuario y conecta las opciones elegidas con los métodos del gestor.
 * `tickets.csv`: Archivo de almacenamiento local generado automáticamente para conservar los registros entre ejecuciones.
 
@@ -20,11 +20,15 @@ El código está dividido en tres módulos principales:
 
 ## Ejecución
 
-1. Clona este repositorio:
+1. Clona este repositorio (o descárgalo desde **Code > Download ZIP** y descomprímelo):
+
    ```bash
    git clone https://github.com/rxch0k/proyecto-final
    cd proyecto-final
+   ```
+
 
 2. Ejecuta el archivo principal desde la terminal.
    ```bash
    python main.py
+   ```
