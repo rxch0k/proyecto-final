@@ -162,3 +162,28 @@ class GestorTickets:
             print(f"\nTicket #{search_id} eliminado con éxito.")
         else:
             print(f"No se encontró ningún ticket con el ID #{search_id}.")
+
+# opcion 6
+
+    def summary(self):
+        print("\n========= RESUMEN DE TICKETS =========")
+        if not self.tickets:
+            print("No hay tickets registrados.")
+            return
+
+        abiertos = 0
+        en_proceso = 0
+        cerrados = 0
+
+        for ticket in self.tickets:
+            if ticket.status == "Abierto":
+                abiertos += 1
+            elif ticket.status == "En proceso":
+                en_proceso += 1
+            elif ticket.status == "Cerrado":
+                cerrados += 1
+
+        print(f"Total de tickets registrados: {len(self.tickets)}")
+        print(f"- Abiertos: {abiertos}")
+        print(f"- En proceso: {en_proceso}")
+        print(f"- Cerrados: {cerrados}")

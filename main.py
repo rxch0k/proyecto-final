@@ -2,7 +2,7 @@ import os
 import shutil # borrar antes de entrega, solo para pruebas
 from gestor_tickets import GestorTickets
 
-# poner opción 7 para borrar el csv y el cache
+# poner opción 8 para borrar el csv y el cache
 
 def clear():
     os.system("cls" if os.name == "nt" else "clear")
@@ -11,7 +11,7 @@ def main():
     gestor = GestorTickets()
 
     option = ""
-    while option != "6":
+    while option != "7":
         clear()
         print("\n====== SISTEMA DE CONTROL DE TICKETS ======")
         print("1. Registrar ticket")
@@ -19,7 +19,8 @@ def main():
         print("3. Buscar ticket por identificador (ID)")
         print("4. Actualizar estado de un ticket")
         print("5. Eliminar ticket")
-        print("6. Salir")
+        print("6. Ver resumen de tickets")
+        print("7. Salir")
 
         option = input("\nSeleccione una opción: ")
         clear()
@@ -35,11 +36,13 @@ def main():
         elif option == "5":
             gestor.delete_ticket()
         elif option == "6":
+            gestor.summary()
+        elif option == "7":
             print("Saliendo del sistema...")
             break
 
 # ---- borrar bloque antes de entrega, solo pruebas
-        elif option == "7":
+        elif option == "8":
             if os.path.exists(gestor.filename):
                 os.remove(gestor.filename)
             gestor.tickets = []
