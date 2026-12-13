@@ -1,6 +1,8 @@
 import os
+import shutil # borrar antes de entrega, solo para pruebas
 from gestor_tickets import GestorTickets
 
+# poner opción 7 para borrar el csv y el cache
 
 def clear():
     os.system("cls" if os.name == "nt" else "clear")
@@ -35,6 +37,21 @@ def main():
         elif option == "6":
             print("Saliendo del sistema...")
             break
+
+# ---- borrar bloque antes de entrega, solo pruebas
+        elif option == "7":
+            if os.path.exists(gestor.filename):
+                os.remove(gestor.filename)
+            gestor.tickets = []
+            gestor.next_id = 1
+
+            base_dir = os.path.dirname(os.path.abspath(__file__))
+            pycache_dir = os.path.join(base_dir, "__pycache__")
+            if os.path.exists(pycache_dir):
+                shutil.rmtree(pycache_dir)
+
+            print("Archivo CSV y cache eliminados.")
+# ----
 
         else:
             print("Opción inválida. Intente nuevamente.")
