@@ -16,7 +16,7 @@ class GestorTickets:
 
         with open(self.filename, mode="r", newline="", encoding="utf-8") as file:
             reader = csv.reader(file)
-            next(reader, None)  # Salta la fila de encabezados
+            next(reader, None)  # Saltar fila de encabezados
             for row in reader:
                 if row:
                     t_id = int(row[0])
@@ -38,7 +38,7 @@ class GestorTickets:
                 return t
         return None
 
-    # 1. Registrar información
+
     def add_ticket(self):
         print("\n========= REGISTRAR TICKET =========")
         name = input("Nombre de la solicitud: ")
@@ -68,7 +68,6 @@ class GestorTickets:
         print(f"\nTicket registrado con éxito bajo el ID #{self.next_id}.")
         self.next_id += 1
 
-    # 2. Consultar todos los registros
     def list_tickets(self):
         print("\n========= CONSULTAR TICKETS =========")
         if not self.tickets:
@@ -78,7 +77,6 @@ class GestorTickets:
         for ticket in self.tickets:
             ticket.show_details()
 
-    # 3. Buscar registro por ID
     def search_ticket_by_id(self):
         print("\n========= BUSCAR TICKET POR ID =========")
         if not self.tickets:
@@ -93,7 +91,6 @@ class GestorTickets:
         else:
             print(f"No se encontró ningún ticket con el ID #{search_id}.")
 
-    # 4. Actualizar estado del ticket
     def update_ticket_status(self):
         print("\n========= ACTUALIZAR ESTADO =========")
         if not self.tickets:
@@ -126,7 +123,6 @@ class GestorTickets:
         else:
             print("Opción inválida. No se hicieron cambios.")
 
-    # 5. Eliminar ticket
     def delete_ticket(self):
         print("\n========= ELIMINAR TICKET =========")
         if not self.tickets:

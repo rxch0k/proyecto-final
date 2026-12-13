@@ -1,10 +1,16 @@
+import os
 from gestor_tickets import GestorTickets
 
+
+def clear():
+    os.system("cls" if os.name == "nt" else "clear")
 
 def main():
     gestor = GestorTickets()
 
-    while True:
+    option = ""
+    while option != "6":
+        clear()
         print("\n====== SISTEMA DE CONTROL DE TICKETS ======")
         print("1. Registrar ticket")
         print("2. Consultar todos los tickets")
@@ -14,6 +20,7 @@ def main():
         print("6. Salir")
 
         option = input("\nSeleccione una opción: ")
+        clear()
 
         if option == "1":
             gestor.add_ticket()
