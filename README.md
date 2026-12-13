@@ -25,6 +25,6 @@ El código está dividido en tres módulos principales:
    git clone https://github.com/rxch0k/proyecto-final
    cd proyecto-final
 
-1. Ejecuta el archivo principal desde la terminal.
-```bash
-python main.py
+2. Ejecuta el archivo principal desde la terminal.
+   ```bash
+   python main.py
