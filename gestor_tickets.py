@@ -41,25 +41,32 @@ class GestorTickets:
 
     def add_ticket(self):
         print("\n========= REGISTRAR TICKET =========")
-        name = input("Nombre de la solicitud: ")
-        subject = input("Asunto del ticket: ")
+        name = input("Nombre de la solicitud: ").strip()
+        while not name:
+            print("El nombre no puede estar vacío.")
+            name = input("Nombre de la solicitud: ").strip()
+
+        subject = input("Asunto del ticket: ").strip()
+        while not subject:
+            print("El asunto no puede estar vacío.")
+            subject = input("Asunto del ticket: ").strip()
 
         print("\nSeleccione la prioridad:")
         print("1. Urgente")
-        print("2. Importante urgente")
-        print("3. Importante no urgente")
-        print("4. No importante urgente")
-        print("5. No importante no urgente")
+        print("2. Importante y urgente")
+        print("3. Importante y no urgente")
+        print("4. No importante y urgente")
+        print("5. No importante y no urgente")
 
         priorities = {
             "1": "Urgente",
-            "2": "Importante urgente",
-            "3": "Importante no urgente",
-            "4": "No importante urgente",
-            "5": "No importante no urgente"
+            "2": "Importante y urgente",
+            "3": "Importante y no urgente",
+            "4": "No importante y urgente",
+            "5": "No importante y no urgente"
         }
         prio_opt = input("Opción de prioridad (1-5): ")
-        priority = priorities.get(prio_opt, "No importante no urgente")
+        priority = priorities.get(prio_opt, "No importante y no urgente")
 
         new_ticket = Ticket(self.next_id, name, subject, priority)
         self.tickets.append(new_ticket)
