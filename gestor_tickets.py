@@ -39,6 +39,8 @@ class GestorTickets:
         return None
 
 
+# opcion 1
+
     def add_ticket(self):
         print("\n========= REGISTRAR TICKET =========")
         name = input("Nombre de la solicitud: ").strip()
@@ -65,8 +67,13 @@ class GestorTickets:
             "4": "No importante y urgente",
             "5": "No importante y no urgente"
         }
-        prio_opt = input("Opción de prioridad (1-5): ")
-        priority = priorities.get(prio_opt, "No importante y no urgente")
+
+        prio_opt = input("Opción de prioridad (1-5): ").strip()
+        while prio_opt not in priorities:
+            print("Opción inválida. Elija un número del 1 al 5.")
+            prio_opt = input("Opción de prioridad (1-5): ").strip()
+
+        priority = priorities[prio_opt]
 
         new_ticket = Ticket(self.next_id, name, subject, priority)
         self.tickets.append(new_ticket)
@@ -74,6 +81,8 @@ class GestorTickets:
 
         print(f"\nTicket registrado con éxito bajo el ID #{self.next_id}.")
         self.next_id += 1
+
+# opcion 2
 
     def list_tickets(self):
         print("\n========= CONSULTAR TICKETS =========")
@@ -84,13 +93,15 @@ class GestorTickets:
         for ticket in self.tickets:
             ticket.show_details()
 
+# opcion 3
+
     def search_ticket_by_id(self):
         print("\n========= BUSCAR TICKET POR ID =========")
         if not self.tickets:
             print("No hay tickets registrados.")
             return
 
-        search_id = input("Ingrese el ID del ticket a buscar: ")
+        search_id = input("Ingrese el ID del ticket a buscar: ").strip()
         found = self.find_by_id(search_id)
 
         if found:
@@ -98,13 +109,15 @@ class GestorTickets:
         else:
             print(f"No se encontró ningún ticket con el ID #{search_id}.")
 
+# opcion 4
+
     def update_ticket_status(self):
         print("\n========= ACTUALIZAR ESTADO =========")
         if not self.tickets:
             print("No hay tickets registrados.")
             return
 
-        search_id = input("Ingrese el ID del ticket a actualizar: ")
+        search_id = input("Ingrese el ID del ticket a actualizar: ").strip()
         found = self.find_by_id(search_id)
 
         if not found:
@@ -122,13 +135,17 @@ class GestorTickets:
             "2": "En proceso",
             "3": "Cerrado"
         }
-        status_opt = input("Opción de estado (1-3): ")
-        if status_opt in statuses:
-            found.status = statuses[status_opt]
-            self.save_tickets()
-            print(f"\nEstado actualizado a '{found.status}'.")
-        else:
-            print("Opción inválida. No se hicieron cambios.")
+        
+        status_opt = input("Opción de estado (1-3): ").strip()
+        while status_opt not in statuses:
+            print("\nOpción inválida. Elija un número del 1 al 3.")
+            status_opt = input("Opción de estado (1-3): ").strip()
+
+        found.status = statuses[status_opt]
+        self.save_tickets()
+        print(f"\nEstado actualizado a '{found.status}'.")
+
+# opcion 5
 
     def delete_ticket(self):
         print("\n========= ELIMINAR TICKET =========")
@@ -136,7 +153,7 @@ class GestorTickets:
             print("No hay tickets registrados.")
             return
 
-        search_id = input("Ingrese el ID del ticket a eliminar: ")
+        search_id = input("Ingrese el ID del ticket a eliminar: ").strip()
         found = self.find_by_id(search_id)
 
         if found:
