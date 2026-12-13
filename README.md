@@ -15,7 +15,7 @@ El código está dividido en tres módulos principales:
 
 ## Requisitos
 
-* Python 3.8 o superior.
+* Python 3.6 o superior.
 * No requiere instalación de librerías externas (utiliza únicamente módulos estándar como `csv` y `os`).
 
 ## Ejecución
