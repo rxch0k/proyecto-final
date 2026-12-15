@@ -9,8 +9,8 @@ Aplicación de consola desarrollada en Python bajo el modelo de Programación Or
 El código está dividido en tres módulos principales:
 
 * `ticket.py`: Define la clase `Ticket`, encargada de modelar cada solicitud con sus atributos (ID, nombre de solicitud, asunto, prioridad y estado) y su método para mostrar los detalles en consola.
-* `gestor_tickets.py`: Define la clase `GestorTickets`, que administra la colección de tickets en memoria, ejecuta las operaciones de registro, búsqueda, actualización y eliminación, y gestiona la lectura y escritura del archivo CSV.
-* `main.py`: Punto de entrada del programa. Controla el menú interactivo en consola, valida las entradas del usuario y conecta las opciones elegidas con los métodos del gestor.
+* `gestor_tickets.py`: Define la clase `GestorTickets`, que administra la colección de tickets en memoria, ejecuta las operaciones de registro, consulta, búsqueda, actualización, eliminación y generación de resumen por estado, y gestiona la lectura y escritura del archivo CSV.
+* `main.py`: Punto de entrada del programa. Controla el menú interactivo de 7 opciones en consola, valida las entradas del usuario y conecta las opciones elegidas con los métodos del gestor.
 * `tickets.csv`: Archivo de almacenamiento local generado automáticamente para conservar los registros entre ejecuciones.
 
 ## Requisitos

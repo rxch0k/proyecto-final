@@ -22,7 +22,7 @@ def main():
         print("6. Ver resumen de tickets")
         print("7. Salir")
 
-        option = input("\nSeleccione una opción: ")
+        option = input("\nSeleccione una opción: ").strip()
         clear()
 
         if option == "1":

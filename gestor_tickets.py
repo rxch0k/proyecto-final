@@ -45,12 +45,12 @@ class GestorTickets:
         print("\n========= REGISTRAR TICKET =========")
         name = input("Nombre de la solicitud: ").strip()
         while not name:
-            print("El nombre no puede estar vacío.")
+            print("El nombre no puede estar vacío.\n")
             name = input("Nombre de la solicitud: ").strip()
 
         subject = input("Asunto del ticket: ").strip()
         while not subject:
-            print("El asunto no puede estar vacío.")
+            print("El asunto no puede estar vacío.\n")
             subject = input("Asunto del ticket: ").strip()
 
         print("\nSeleccione la prioridad:")
