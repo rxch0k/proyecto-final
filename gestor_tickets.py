@@ -84,14 +84,75 @@ class GestorTickets:
 
 # opcion 2
 
-    def list_tickets(self):
-        print("\n========= CONSULTAR TICKETS =========")
-        if not self.tickets:
-            print("No hay tickets registrados.")
-            return
+    def _explore_category(self, target_status, title, mark_as_seen=False):
+        while True:
+            filtered = [t for t in self.tickets if t.status == target_status]
 
-        for ticket in self.tickets:
-            ticket.show_details()
+            print(f"\n--- {title.upper()} ---")
+            if not filtered:
+                print("No hay tickets en esta categoría.")
+                return "sub"
+
+            for t in filtered:
+                print(f"[ID: {t.ticket_id}] - {t.name}")
+
+            print("\n0. Volver al menú de visualización")
+            choice = input("Ingrese el ID del ticket que desea ver: ").strip()
+
+            if choice == "0":
+                return "sub"
+
+            selected = next((t for t in filtered if str(t.ticket_id) == choice), None)
+
+            if selected:
+                if mark_as_seen and selected.status == "Sin Revisar":
+                    selected.status = "Abierto"
+                    self.save_tickets()
+
+                selected.show_details()
+
+                print("\n¿Qué desea hacer ahora?")
+                print(f"1. Ver otro ticket de '{title}'")
+                print("2. Regresar al menú de visualización")
+                print("3. Regresar al menú principal")
+
+                nav = input("Seleccione una opción: ").strip()
+                if nav == "1":
+                    continue
+                elif nav == "3":
+                    return "main"
+                else:
+                    return "sub"
+            else:
+                print("ID no encontrado en esta lista. Intente nuevamente.")
+
+    def list_tickets(self):
+        while True:
+            print("\n========= VISUALIZAR TICKETS =========")
+            print("1. Tickets nuevos (Sin Revisar)")
+            print("2. Tickets ya vistos (Abiertos)")
+            print("3. Tickets en proceso")
+            print("4. Tickets ya resueltos (Cerrados)")
+            print("5. Regresar al menú principal")
+
+            opt = input("\nSeleccione una categoría: ").strip()
+
+            if opt == "1":
+                action = self._explore_category("Sin Revisar", "Tickets Nuevos", mark_as_seen=True)
+            elif opt == "2":
+                action = self._explore_category("Abierto", "Tickets Ya Vistos", mark_as_seen=False)
+            elif opt == "3":
+                action = self._explore_category("En proceso", "Tickets En Proceso", mark_as_seen=False)
+            elif opt == "4":
+                action = self._explore_category("Cerrado", "Tickets Ya Resueltos", mark_as_seen=False)
+            elif opt == "5":
+                break
+            else:
+                print("Opción inválida. Intente nuevamente.")
+                continue
+
+            if action == "main":
+                break
 
 # opcion 3
 
