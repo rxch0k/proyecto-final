@@ -1,10 +1,11 @@
 class Ticket:
-    def __init__(self, ticket_id, name, subject, priority, status="Sin Revisar"):
+    def __init__(self, ticket_id, name, subject, priority, status="Sin Revisar", notes=""):
         self.ticket_id = ticket_id
         self.name = name
         self.subject = subject
         self.priority = priority
         self.status = status
+        self.notes = notes
 
     def show_details(self):
         print("\n==========================================")
