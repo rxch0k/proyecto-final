@@ -20,7 +20,8 @@ class GestorTickets:
             for row in reader:
                 if row:
                     t_id = int(row[0])
-                    ticket = Ticket(t_id, row[1], row[2], row[3], row[4])
+                    notes = row[5] if len(row) > 5 else ""
+                    ticket = Ticket(t_id, row[1], row[2], row[3], row[4], notes)
                     self.tickets.append(ticket)
                     if t_id >= self.next_id:
                         self.next_id = t_id + 1
@@ -28,9 +29,9 @@ class GestorTickets:
     def save_tickets(self):
         with open(self.filename, mode="w", newline="", encoding="utf-8") as file:
             writer = csv.writer(file)
-            writer.writerow(["ID", "Nombre", "Asunto", "Prioridad", "Estado"])
+            writer.writerow(["ID", "Nombre", "Asunto", "Prioridad", "Estado", "Anotaciones"])
             for t in self.tickets:
-                writer.writerow([t.ticket_id, t.name, t.subject, t.priority, t.status])
+                writer.writerow([t.ticket_id, t.name, t.subject, t.priority, t.status, t.notes])
 
     def find_by_id(self, search_id):
         for t in self.tickets:
@@ -173,7 +174,7 @@ class GestorTickets:
 # opcion 4
 
     def update_ticket_status(self):
-        print("\n========= ACTUALIZAR ESTADO =========")
+        print("\n========= ACTUALIZAR ESTADO Y ANOTACIONES =========")
         if not self.tickets:
             print("No hay tickets registrados.")
             return
@@ -186,6 +187,16 @@ class GestorTickets:
             return
 
         found.show_details()
+        # Muestra las anotaciones anteriores solo aquí en la edición
+        print(f"Anotaciones previas: {found.notes if found.notes else 'Sin anotaciones'}")
+        print("==========================================")
+
+        # 1. Primero pide las anotaciones para el siguiente técnico
+        new_notes = input("\nIngrese anotaciones (presione Enter para mantener las actuales): ").strip()
+        if new_notes:
+            found.notes = new_notes
+
+        # 2. Luego pide el nuevo estado
         print("\nSeleccione el nuevo estado:")
         print("1. Abierto")
         print("2. En proceso")
@@ -196,7 +207,7 @@ class GestorTickets:
             "2": "En proceso",
             "3": "Cerrado"
         }
-        
+
         status_opt = input("Opción de estado (1-3): ").strip()
         while status_opt not in statuses:
             print("\nOpción inválida. Elija un número del 1 al 3.")
@@ -204,7 +215,7 @@ class GestorTickets:
 
         found.status = statuses[status_opt]
         self.save_tickets()
-        print(f"\nEstado actualizado a '{found.status}'.")
+        print(f"\nTicket actualizado: Estado '{found.status}' y anotaciones guardadas.")
 
 # opcion 5
 
