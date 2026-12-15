@@ -19,7 +19,7 @@ def main():
             print("2. Eliminar ticket")
             print("3. Visualizar tickets")
             print("4. Buscar ticket por identificador (ID)")
-            print("5. Actualizar estado y anotaciones de un ticket")
+            print("5. Actualizar estado")
             print("6. Ver resumen de tickets")
             print("7. Salir")
 
