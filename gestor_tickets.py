@@ -85,13 +85,18 @@ class GestorTickets:
 
 # opcion 2
 
+    def _clear(self):
+        os.system("cls" if os.name == "nt" else "clear")
+
     def _explore_category(self, target_status, title, mark_as_seen=False):
         while True:
+            self._clear()
             filtered = [t for t in self.tickets if t.status == target_status]
 
             print(f"\n--- {title.upper()} ---")
             if not filtered:
                 print("No hay tickets en esta categoría.")
+                input("\nPresione Enter para continuar...")
                 return "sub"
 
             for t in filtered:
@@ -106,6 +111,7 @@ class GestorTickets:
             selected = next((t for t in filtered if str(t.ticket_id) == choice), None)
 
             if selected:
+                self._clear()
                 if mark_as_seen and selected.status == "Sin Revisar":
                     selected.status = "Abierto"
                     self.save_tickets()
@@ -126,9 +132,11 @@ class GestorTickets:
                     return "sub"
             else:
                 print("ID no encontrado en esta lista. Intente nuevamente.")
+                input("\nPresione Enter para continuar...")
 
     def list_tickets(self):
         while True:
+            self._clear()
             print("\n========= VISUALIZAR TICKETS =========")
             print("1. Tickets nuevos (Sin Revisar)")
             print("2. Tickets ya vistos (Abiertos)")
@@ -150,6 +158,7 @@ class GestorTickets:
                 break
             else:
                 print("Opción inválida. Intente nuevamente.")
+                input("\nPresione Enter para continuar...")
                 continue
 
             if action == "main":
