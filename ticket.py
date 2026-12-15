@@ -1,5 +1,5 @@
 class Ticket:
-    def __init__(self, ticket_id, name, subject, priority, status="Abierto"):
+    def __init__(self, ticket_id, name, subject, priority, status="Sin Revisar"):
         self.ticket_id = ticket_id
         self.name = name
         self.subject = subject
