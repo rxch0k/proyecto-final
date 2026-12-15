@@ -15,7 +15,7 @@ def main():
         clear()
         print("\n====== SISTEMA DE CONTROL DE TICKETS ======")
         print("1. Registrar ticket")
-        print("2. Consultar todos los tickets")
+        print("2. visualizar tickets")
         print("3. Buscar ticket por identificador (ID)")
         print("4. Actualizar estado de un ticket")
         print("5. Eliminar ticket")
