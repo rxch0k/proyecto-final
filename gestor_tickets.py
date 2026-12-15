@@ -186,7 +186,7 @@ class GestorTickets:
                     return "sub"
 
                 for t in deleted_list:
-                    print(f"[ID: {t.ticket_id}] - {t.name} (Asunto: {t.subject})")
+                    print(f"[ID: {t.ticket_id}] - {t.name}")
 
                 print("\n¿Qué desea hacer?")
                 print("1. Recuperar un ticket")
@@ -295,9 +295,6 @@ class GestorTickets:
                 return
 
             found.show_details()
-            print(f"Anotaciones previas: {found.notes if found.notes else 'Sin anotaciones'}")
-            print("==========================================")
-
             new_notes = input("\nIngrese anotaciones (presione Enter para mantener las actuales): ").strip()
             if new_notes:
                 found.notes = new_notes
