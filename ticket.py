@@ -14,4 +14,6 @@ class Ticket:
         print(f"Asunto: {self.subject}")
         print(f"Prioridad: {self.priority}")
         print(f"Estado: {self.status}")
+        if self.notes and self.notes.strip():
+            print(f"Anotaciones: {self.notes}")
         print("==========================================")
