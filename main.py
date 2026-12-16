@@ -1,5 +1,5 @@
 import os
-import shutil  # borrar antes de entrega, solo para pruebas
+import shutil # --- solo para pruebas
 from gestor_tickets import GestorTickets
 
 
@@ -42,7 +42,7 @@ def main():
                 print("Saliendo del sistema...")
                 break
 
-            # ---- borrar bloque antes de entrega, solo pruebas
+            # ---- solo para pruebas
             elif option == "8":
                 if os.path.exists(gestor.filename):
                     os.remove(gestor.filename)
